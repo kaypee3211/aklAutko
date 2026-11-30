@@ -1,0 +1,11 @@
+rasberry pi --SPI--> stm32
+
+1.Why spi?
+1.1Rasberry will be master and stm32 will be slave. Main use of spi instead of uart is to controll car position using clock. If the car is too slow (engine cant produce enough energy) algorithm should include that.
+Clock acts as a signal telling the slave the exact instant to read each bit, eliminating baud drift. Bascially is more reliable than uart.
+
+1.2 dual communication:
+Rasberry will send data to stm32 about regulation and position car should go and will receiver data from stm32 about current car's position.
+
+1.3 transfer speed:
+Spi allow to use 20Mhz (slave restriction).
